@@ -2185,6 +2185,13 @@ Chains bring together different components of AI to create a cohesive system by 
 n8n provides three chain nodes:
 
 - **Basic LLM Chain**: Use to interact with an LLM without any additional components.
+
+  **Implementing a Fallback**:
+  While the node doesn't have a dedicated "fallback" input, you can create a robust fallback mechanism using the node's error handling output. If the primary model fails, the workflow can automatically switch to a secondary model.
+
+  1.  **Connect the Error Output**: Drag a connection from the error output of your primary "Basic LLM Chain" node to a second "Basic LLM Chain" node.
+  2.  **Configure the Fallback Node**: Configure the second node to use your fallback model (e.g., a different provider or a more stable model).
+  3.  **Merge Results**: You can then connect the success output of the fallback node back into your main workflow, possibly using a "Merge" node to consolidate the results.
   
 - **Question and Answer Chain**: Can connect to a vector store using a retriever or to an n8n workflow using the Workflow Retriever node. Use this if you want to create a workflow that supports asking questions about specific documents.
   
@@ -3695,6 +3702,7 @@ n8n provides core nodes for key functionalities such as:
 AI assistance in the Code node is available to Cloud users only.
 
 ### Important Notes
+- The "Ask AI" feature is currently available for JavaScript only.
 - AI-generated code overwrites existing code in the Code tab.
 - Recommended to use AI as a starting point and edit the generated code.
 
@@ -15508,6 +15516,46 @@ If an operation is not supported:
 3. Select the service to connect to and your credential.
 
 Refer to [Custom API operations](https://docs.n8n.io/integrations/custom-operations/) for more information.
+
+# n8n Gemini Node
+
+The n8n Gemini Node allows you to integrate Google's powerful Gemini AI models directly into your workflows for a wide range of tasks, including content generation, data analysis, and multimedia processing.
+
+## Setting Up the Gemini Node
+
+Before you can use the Gemini node, you'll need to ensure your n8n instance is up to date, as the node is only available in recent versions. Once updated, the setup process involves the following steps:
+
+1.  **Create a Google Cloud Project:** You'll need a project in the Google Cloud Console to generate the necessary API key.
+2.  **Generate an API Key:** Navigate to the Google AI Studio to create your API key.
+3.  **Add Credentials to n8n:** In your n8n workflow, add the Gemini node. In the node's settings, create new credentials and paste the API key you generated.
+
+## Core Features and Operations
+
+The Google Gemini node in n8n is a versatile tool that supports a variety of operations for different data types.
+
+**Supported Operations:**
+
+*   **Audio:** Analyze audio content to answer questions or transcribe speech to text.
+*   **Documents:** Analyze documents to extract information or answer questions about their content.
+*   **Files:** Upload files to be used in subsequent steps in your workflow.
+*   **Images:** Generate new images from text prompts or analyze existing images.
+*   **Text:** Use a Gemini model for conversational tasks, similar to a chatbot.
+*   **Video:** Generate videos from text prompts or analyze the content of a video.
+
+For any operations not natively supported by the node, you can use the HTTP Request node with the same credentials to make direct calls to the Gemini API.
+
+## Known Issues & Workarounds
+
+Based on community feedback, there are some known issues:
+
+*   The node may not properly support structured JSON responses.
+*   Compatibility issues with newer models like Gemini 1.5 have been reported, especially when using tools, which can lead to errors.
+*   A bug has been reported concerning video generation capabilities.
+*   **Workaround:** For some of the reported issues, users have found success by calling the Gemini model through the OpenRouter Chat Model node instead of the specific Google Gemini node in n8n.
+
+## Comparison with OpenAI
+
+While the Gemini node offers many similar features to the OpenAI node in n8n, there are some key differences. Notably, the Gemini node has native support for video analysis and generation, which the OpenAI node lacks. Conversely, the OpenAI node can generate audio, a feature not currently available in the Gemini node.
 
 ----------------------------------------
 
