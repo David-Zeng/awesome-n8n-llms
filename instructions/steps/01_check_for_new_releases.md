@@ -4,10 +4,12 @@ This is the first step in the documentation update process. The goal is to ident
 
 ## Instructions
 
-1.  **Navigate to the n8n GitHub Releases Page**: Open your web browser and go to the following URL:
+1.  **Retrieve Last Update Date**: First, read the `LAST_UPDATE_CHECK.md` file in the repository root to get the date of the last documentation update check. This date will serve as your starting point for reviewing new releases.
+
+2.  **Navigate to the n8n GitHub Releases Page**: Open your web browser and go to the following URL:
     [https://github.com/n8n-io/n8n/releases](https://github.com/n8n-io/n8n/releases)
 
-2.  **Review Recent Releases**: Look at the most recent releases (both full releases and pre-releases). Read through the release notes to identify new features, updates to existing features, and bug fixes that might be relevant to the documentation.
+3.  **Review Recent Releases and Change Logs**: Look at releases published *after* the date retrieved from `LAST_UPDATE_CHECK.md`. Read through the release notes and any associated changelog entries. Identify new features, updates to existing features, bug fixes, or any other changes that might be relevant to the n8n documentation (e.g., new nodes, updated node functionality, changes in core concepts that users interact with). Consider changes that directly impact user interaction or the functionality of n8n workflows.
 
 ## Example
 

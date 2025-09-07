@@ -6,11 +6,11 @@ Once you have identified potential changes from the release notes, the next step
 
 1.  **Open the Local Index File**: In this repository, open the `n8n-docs-index.md` file.
 
-2.  **Search for Keywords**: Use the search function in your text editor to look for keywords related to the changes you identified in Step 1. For example, if the release notes mention a "Gemini Node", search for "Gemini Node" in the index file.
+2.  **Search for Keywords**: Use the search function in your text editor to look for keywords related to the changes you identified in Step 1. If the `n8n-docs-index.md` is under version control, consider using a `git diff` or a visual `diff` tool to easily spot modifications or new additions in the official n8n documentation that are not reflected locally. For example, if the release notes mention a "Gemini Node", search for "Gemini Node" in the index file.
 
 3.  **Analyze the Gaps**: 
     *   **If you find a matching section**: Read the existing documentation to see if it accurately reflects the new changes. For example, does the Gemini Node documentation mention the "Nano Banana" model?
-    *   **If you don't find a matching section**: This indicates that there is a gap in the documentation, and a new section needs to be created.
+    *   **If you don't find a matching section**: This indicates that there is a gap in the documentation, and a new section needs to be created. When adding new sections, strive to maintain a logical order (e.g., alphabetical by node name, or grouped by functionality) within the `n8n-docs-index.md` to ensure readability and easy navigation.
 
 ## Example
 
